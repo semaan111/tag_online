@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090d" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Juan José Semaan — Product Designer. UX, UI, CX, Product y Service Design." />
+  <meta property="og:title" content="Juan José Semaan | Product Designer" />
+  <meta property="og:description" content="UX · UI · CX · Product · Service Design" />
+  <meta property="og:type" content="website" />
+  <title>Juan José Semaan | Product Designer</title>
+
+  <style>
+    :root{
+      --bg:#05070a;
+      --bg-soft:#0a0f14;
+      --mint:#61f4b8;
+      --mint-2:#c9ffe8;
+      --white:#f7fbf9;
+      --muted:rgba(247,251,249,.65);
+      --line:rgba(255,255,255,.11);
+      --line-strong:rgba(97,244,184,.32);
+      --glass:rgba(13,18,25,.72);
+      --glass-strong:rgba(12,17,23,.9);
+      --shadow:0 22px 70px rgba(0,0,0,.42);
+      --radius-xl:30px;
+      --radius-lg:22px;
+      --radius-md:17px;
+      --safe-top:max(14px, env(safe-area-inset-top));
+      --safe-bottom:max(14px, env(safe-area-inset-bottom));
+    }
+
+    *{box-sizing:border-box}
+    html{background:var(--bg);scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-width:300px;
+      min-height:100svh;
+      color:var(--white);
+      background:var(--bg);
+      font-family:Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x:hidden;
+      text-rendering:optimizeLegibility;
+      -webkit-font-smoothing:antialiased;
+    }
+    a,button,input{-webkit-tap-highlight-color:transparent}
+    a{color:inherit}
+    button,input{font:inherit}
+    button{border:0}
+    svg{display:block}
+    img{max-width:100%}
+
+    /* =========================
+       BASE / MOBILE FIRST
+       ========================= */
+    .page{
+      position:relative;
+      min-height:100svh;
+      min-height:100dvh;
+      isolation:isolate;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 30%, rgba(97,244,184,.16), transparent 28%),
+        radial-gradient(circle at 0% 78%, rgba(64,153,128,.12), transparent 34%),
+        linear-gradient(155deg,#0d131a 0%,#07090d 54%,#030405 100%);
+    }
+
+    .page::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-12;
+      pointer-events:none;
+      opacity:.34;
+      background-image:
+        linear-gradient(rgba(255,255,255,.027) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.027) 1px,transparent 1px);
+      background-size:32px 32px;
+      -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.7) 58%,transparent 96%);
+      mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.7) 58%,transparent 96%);
+    }
+
+    .orb{
+      position:absolute;
+      z-index:-10;
+      border-radius:50%;
+      pointer-events:none;
+      filter:blur(58px);
+    }
+    .orb.one{width:66vw;aspect-ratio:1;right:-30vw;top:27%;background:rgba(97,244,184,.16)}
+    .orb.two{width:48vw;aspect-ratio:1;left:-30vw;bottom:8%;background:rgba(30,78,70,.24)}
+
+    /* Firma: header visual */
+    .brand{
+      position:relative;
+      z-index:30;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      height:88px;
+      padding:var(--safe-top) 18px 0;
+      pointer-events:none;
+    }
+    .brand::after{
+      content:"";
+      position:absolute;
+      inset:0 0 auto;
+      height:122px;
+      z-index:-1;
+      background:linear-gradient(180deg,rgba(3,5,7,.98) 0%,rgba(3,5,7,.65) 58%,transparent 100%);
+      pointer-events:none;
+    }
+    .brand img{
+      width:min(91vw,560px);
+      height:72px;
+      object-fit:contain;
+      filter:drop-shadow(0 13px 24px rgba(0,0,0,.32));
+      transform:rotate(-1.2deg);
+      user-select:none;
+      pointer-events:auto;
+    }
+
+    /* Intro */
+    .hero{
+      position:relative;
+      z-index:20;
+      padding:14px 14px 0 18px;
+    }
+    .eyebrow{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin:0 0 9px;
+      color:var(--mint-2);
+      font-size:9px;
+      font-weight:850;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+    .eyebrow::before{
+      content:"";
+      width:24px;
+      height:1px;
+      flex:0 0 auto;
+      background:var(--mint);
+      box-shadow:0 0 16px rgba(97,244,184,.75);
+    }
+
+    .headline-row{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 96px;
+      gap:10px;
+      align-items:start;
+      max-width:420px;
+    }
+    h1{
+      margin:0;
+      max-width:260px;
+      font-size:clamp(34px,10.4vw,50px);
+      line-height:.84;
+      letter-spacing:-.07em;
+      font-weight:950;
+      text-transform:uppercase;
+      text-shadow:0 10px 32px rgba(0,0,0,.48);
+    }
+    h1 .accent{color:var(--mint)}
+
+    .quick-contact{
+      display:flex;
+      flex-direction:column;
+      gap:9px;
+      padding-top:1px;
+    }
+    .contact-card{
+      position:relative;
+      min-height:55px;
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:18px;
+      padding:7px 8px;
+      display:grid;
+      grid-template-columns:28px minmax(0,1fr);
+      align-items:center;
+      gap:6px;
+      text-decoration:none;
+      box-shadow:0 15px 34px rgba(0,0,0,.38);
+      backdrop-filter:blur(15px) saturate(135%);
+      -webkit-backdrop-filter:blur(15px) saturate(135%);
+      transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      overflow:hidden;
+    }
+    .contact-card::before{
+      content:"";
+      position:absolute;
+      inset:auto -18px -28px auto;
+      width:54px;
+      aspect-ratio:1;
+      border-radius:50%;
+      background:rgba(255,255,255,.16);
+      filter:blur(5px);
+      pointer-events:none;
+    }
+    .contact-card::after{
+      content:"↗";
+      position:absolute;
+      right:7px;
+      top:5px;
+      font-size:9px;
+      font-weight:950;
+      opacity:.6;
+    }
+    .contact-card svg{width:24px;height:24px;stroke-width:1.8}
+    .contact-card strong{
+      display:block;
+      font-size:8.4px;
+      line-height:1;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+    .contact-card small{
+      display:block;
+      margin-top:4px;
+      font-size:6.8px;
+      line-height:1;
+      font-weight:750;
+      opacity:.72;
+      white-space:nowrap;
+    }
+    .contact-card.whatsapp{
+      color:#04110b;
+      background:linear-gradient(145deg,#d8ffed 0%,var(--mint) 76%);
+      transform:rotate(2.8deg) translateX(2px);
+      box-shadow:0 16px 36px rgba(0,0,0,.36),0 0 0 6px rgba(97,244,184,.055);
+    }
+    .contact-card.phone{
+      color:var(--mint-2);
+      background:linear-gradient(145deg,rgba(20,29,38,.92),rgba(7,11,16,.82));
+      border-color:rgba(97,244,184,.34);
+      transform:rotate(-2.3deg) translateX(-3px);
+    }
+    .contact-card:active{transform:scale(.96) rotate(0deg)}
+    .contact-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+    .role{
+      margin:13px 0 0;
+      max-width:225px;
+      color:rgba(255,255,255,.82);
+      font-size:11px;
+      line-height:1.48;
+      font-weight:700;
+      letter-spacing:.005em;
+    }
+    .role b{color:var(--mint-2);font-weight:850}
+
+    /* Foto con espacio reservado real: nunca tapa dock ni audio */
+    .portrait-stage{
+      position:relative;
+      z-index:8;
+      height:clamp(300px,47svh,430px);
+      min-height:300px;
+      margin-top:-4px;
+      pointer-events:none;
+    }
+    .portrait-stage::before{
+      content:"";
+      position:absolute;
+      right:4%;
+      top:10%;
+      width:min(72vw,320px);
+      aspect-ratio:1;
+      border-radius:50%;
+      border:1px solid rgba(97,244,184,.24);
+      box-shadow:0 0 0 22px rgba(97,244,184,.028),0 0 0 44px rgba(97,244,184,.014);
+    }
+    .portrait-stage::after{
+      content:"SEMAAN";
+      position:absolute;
+      left:-2px;
+      bottom:9%;
+      color:rgba(255,255,255,.045);
+      font-size:clamp(48px,16vw,78px);
+      font-weight:950;
+      letter-spacing:-.07em;
+      line-height:.8;
+      writing-mode:vertical-rl;
+      transform:rotate(180deg);
+      text-transform:uppercase;
+      user-select:none;
+    }
+    .portrait{
+      position:absolute;
+      z-index:2;
+      right:-5vw;
+      bottom:-1px;
+      width:min(74vw,350px);
+      height:108%;
+      object-fit:contain;
+      object-position:right bottom;
+      filter:drop-shadow(0 30px 42px rgba(0,0,0,.5));
+      transform:translate3d(var(--px,0),var(--py,0),0);
+      transition:transform .25s ease-out;
+      user-select:none;
+    }
+    .portrait-fade{
+      position:absolute;
+      z-index:3;
+      inset:auto 0 -1px;
+      height:32%;
+      background:linear-gradient(180deg,transparent,rgba(5,7,10,.74) 72%,rgba(5,7,10,.98));
+      pointer-events:none;
+    }
+
+    /* Redes: cards compactas, legibles y táctiles */
+    .links{
+      position:relative;
+      z-index:24;
+      padding:0 12px;
+      margin-top:-18px;
+    }
+    .link-grid{
+      width:100%;
+      max-width:430px;
+      margin:0 auto;
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+      background:linear-gradient(155deg,rgba(18,25,33,.8),rgba(7,10,14,.68));
+      box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05);
+      backdrop-filter:blur(20px) saturate(135%);
+      -webkit-backdrop-filter:blur(20px) saturate(135%);
+    }
+    .link-card{
+      position:relative;
+      min-width:0;
+      min-height:58px;
+      border:1px solid rgba(255,255,255,.085);
+      border-radius:18px;
+      padding:10px 34px 10px 10px;
+      display:grid;
+      grid-template-columns:30px minmax(0,1fr);
+      align-items:center;
+      gap:9px;
+      color:var(--white);
+      background:rgba(255,255,255,.032);
+      text-decoration:none;
+      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+      overflow:hidden;
+    }
+    .link-card::after{
+      content:"↗";
+      position:absolute;
+      right:11px;
+      top:50%;
+      transform:translateY(-50%);
+      color:rgba(255,255,255,.38);
+      font-size:12px;
+      font-weight:900;
+    }
+    .link-card svg{width:22px;height:22px;color:var(--mint)}
+    .link-text{min-width:0}
+    .link-text strong{
+      display:block;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      font-size:10px;
+      line-height:1.05;
+      font-weight:850;
+      letter-spacing:.045em;
+      text-transform:uppercase;
+    }
+    .link-text small{
+      display:block;
+      margin-top:4px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      color:var(--muted);
+      font-size:7.4px;
+      line-height:1;
+      font-weight:700;
+    }
+    .link-card.instagram{
+      background:linear-gradient(145deg,rgba(131,58,180,.46),rgba(225,48,108,.28),rgba(247,119,55,.16));
+      border-color:rgba(255,255,255,.15);
+    }
+    .link-card.instagram svg{color:#fff}
+    .link-card.degree{
+      background:linear-gradient(145deg,rgba(97,244,184,.1),rgba(97,244,184,.035));
+      border-color:rgba(97,244,184,.27);
+    }
+    .link-card:active{transform:scale(.97)}
+    .link-card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+    /* Audio player */
+    .audio-shell{
+      position:relative;
+      z-index:24;
+      width:calc(100% - 24px);
+      max-width:430px;
+      margin:9px auto var(--safe-bottom);
+      border:1px solid var(--line);
+      border-radius:25px;
+      padding:11px 11px 10px 13px;
+      background:linear-gradient(150deg,rgba(19,27,36,.82),rgba(7,10,14,.72));
+      box-shadow:0 18px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);
+      backdrop-filter:blur(20px) saturate(135%);
+      -webkit-backdrop-filter:blur(20px) saturate(135%);
+    }
+    .audio-main{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      gap:11px;
+      align-items:center;
+    }
+    .audio-copy{min-width:0}
+    .audio-kicker{
+      margin:0 0 4px;
+      color:var(--mint-2);
+      font-size:8px;
+      font-weight:850;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+    }
+    .audio-title{
+      margin:0;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      font-size:12.5px;
+      line-height:1.15;
+      font-weight:850;
+    }
+    .audio-status{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:8px;
+      font-weight:650;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .audio-btn{
+      position:relative;
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:#06110c;
+      background:var(--mint);
+      cursor:pointer;
+      box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 0 7px rgba(97,244,184,.065);
+    }
+    .audio-btn svg{width:20px;height:20px}
+    .audio-btn:active{transform:scale(.94)}
+    .audio-btn:focus-visible{outline:2px solid white;outline-offset:3px}
+    .audio-btn.playing::before,.audio-btn.playing::after{
+      content:"";
+      position:absolute;
+      inset:-7px;
+      border:1px solid rgba(97,244,184,.5);
+      border-radius:inherit;
+      animation:pulse 1.65s ease-out infinite;
+    }
+    .audio-btn.playing::after{animation-delay:.82s}
+    @keyframes pulse{0%{opacity:.8;transform:scale(.82)}100%{opacity:0;transform:scale(1.48)}}
+
+    .audio-progress{
+      display:grid;
+      grid-template-columns:34px minmax(0,1fr) 34px;
+      gap:8px;
+      align-items:center;
+      margin-top:10px;
+    }
+    .time{
+      color:rgba(255,255,255,.47);
+      font-size:7px;
+      font-weight:800;
+      font-variant-numeric:tabular-nums;
+      text-align:center;
+    }
+    .progress{
+      width:100%;
+      height:4px;
+      margin:0;
+      appearance:none;
+      -webkit-appearance:none;
+      background:linear-gradient(to right,var(--mint) 0 var(--progress,0%),rgba(255,255,255,.12) var(--progress,0%) 100%);
+      border-radius:999px;
+      outline:none;
+      cursor:pointer;
+    }
+    .progress::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      width:14px;
+      height:14px;
+      border-radius:50%;
+      border:3px solid var(--bg-soft);
+      background:var(--mint);
+      box-shadow:0 0 0 1px rgba(97,244,184,.45);
+    }
+    .progress::-moz-range-thumb{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      border:3px solid var(--bg-soft);
+      background:var(--mint);
+      box-shadow:0 0 0 1px rgba(97,244,184,.45);
+    }
+
+    .side-signature{
+      position:absolute;
+      z-index:4;
+      right:5px;
+      top:48%;
+      transform:translateY(-50%);
+      writing-mode:vertical-rl;
+      color:rgba(255,255,255,.12);
+      font-size:7px;
+      font-weight:900;
+      letter-spacing:.27em;
+      text-transform:uppercase;
+      user-select:none;
+      pointer-events:none;
+    }
+
+    /* =========================
+       MOBILE PEQUEÑO
+       ========================= */
+    @media (max-width:350px){
+      .brand{height:82px}
+      .brand img{height:66px}
+      .hero{padding-left:14px;padding-right:10px}
+      .headline-row{grid-template-columns:minmax(0,1fr) 84px;gap:7px}
+      h1{font-size:31px;max-width:210px}
+      .contact-card{min-height:50px;grid-template-columns:24px minmax(0,1fr);padding:6px}
+      .contact-card svg{width:20px;height:20px}
+      .contact-card strong{font-size:7.7px}.contact-card small{font-size:6.3px}
+      .role{font-size:10px}
+      .portrait-stage{height:310px}
+      .portrait{width:82vw;right:-11vw}
+      .links{padding-inline:8px}
+      .link-grid{padding:8px;gap:6px}
+      .link-card{padding-right:28px;grid-template-columns:26px minmax(0,1fr)}
+      .link-card svg{width:20px;height:20px}
+      .link-text strong{font-size:9px}
+      .audio-shell{width:calc(100% - 16px)}
+    }
+
+    /* =========================
+       TABLET
+       ========================= */
+    @media (min-width:700px){
+      .page{min-height:100dvh}
+      .brand{height:110px;padding-top:max(18px,env(safe-area-inset-top))}
+      .brand img{width:min(72vw,700px);height:94px}
+      .hero{padding:38px 0 0 7vw;width:58vw;max-width:650px}
+      .eyebrow{font-size:10px;margin-bottom:12px}
+      .headline-row{grid-template-columns:minmax(0,1fr) 122px;gap:20px;max-width:590px}
+      h1{font-size:clamp(58px,8vw,86px);max-width:440px}
+      .quick-contact{gap:11px;padding-top:6px}
+      .contact-card{min-height:64px;border-radius:21px;grid-template-columns:33px minmax(0,1fr);padding:9px}
+      .contact-card svg{width:28px;height:28px}
+      .contact-card strong{font-size:9px}.contact-card small{font-size:7.5px}
+      .role{margin-top:17px;max-width:380px;font-size:13px}
+
+      .portrait-stage{
+        position:absolute;
+        z-index:6;
+        top:104px;
+        right:0;
+        width:52vw;
+        height:calc(100dvh - 104px);
+        min-height:620px;
+        margin:0;
+      }
+      .portrait-stage::before{right:7%;top:19%;width:min(38vw,450px)}
+      .portrait-stage::after{left:auto;right:2%;bottom:11%;font-size:clamp(80px,10vw,140px);opacity:.65}
+      .portrait{right:0;width:100%;height:100%;max-height:900px}
+      .portrait-fade{height:25%}
+
+      .links{margin-top:34vh;padding:0 0 0 7vw;width:60vw;max-width:700px}
+      .link-grid{margin:0;max-width:560px;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px}
+      .link-card{min-height:64px}
+      .audio-shell{width:560px;max-width:calc(100% - 14vw);margin:10px 0 var(--safe-bottom) 7vw}
+      .audio-title{font-size:14px}
+      .audio-status{font-size:9px}
+      .audio-kicker{font-size:8.5px}
+      .audio-btn{width:56px;height:56px}
+      .side-signature{right:16px;font-size:8px}
+    }
+
+    /* =========================
+       DESKTOP PREMIUM
+       ========================= */
+    @media (min-width:1050px){
+      .page{min-height:100vh}
+      .brand{height:122px;padding-top:16px;justify-content:center}
+      .brand img{width:min(44vw,720px);height:106px}
+
+      .hero{padding:7.5vh 0 0 8vw;width:51vw;max-width:760px}
+      .eyebrow{font-size:11px;margin-bottom:14px}
+      .headline-row{grid-template-columns:minmax(0,1fr) 152px;gap:26px;max-width:720px;align-items:center}
+      h1{font-size:clamp(76px,6.5vw,116px);max-width:550px}
+      .quick-contact{gap:14px;padding-top:0}
+      .contact-card{min-height:74px;border-radius:23px;grid-template-columns:40px minmax(0,1fr);padding:11px 10px}
+      .contact-card svg{width:32px;height:32px}
+      .contact-card strong{font-size:10px}.contact-card small{font-size:8px}
+      .contact-card:hover{filter:brightness(1.07);box-shadow:0 22px 44px rgba(0,0,0,.42)}
+      .contact-card.whatsapp:hover{transform:translateY(-4px) rotate(1.3deg)}
+      .contact-card.phone:hover{transform:translateY(-4px) rotate(-1.2deg)}
+      .role{font-size:14px;max-width:440px}
+
+      .portrait-stage{top:96px;right:2vw;width:48vw;height:calc(100vh - 96px);min-height:650px;max-width:790px}
+      .portrait-stage::before{width:min(31vw,520px);right:6%;top:14%}
+      .portrait-stage::after{right:0;bottom:8%;font-size:clamp(110px,10vw,180px);color:rgba(255,255,255,.035)}
+      .portrait{height:100%;max-height:980px;right:0}
+      .portrait-fade{height:22%}
+
+      .links{position:absolute;left:8vw;bottom:126px;margin:0;padding:0;width:auto;z-index:25}
+      .link-grid{width:min(650px,46vw);max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:11px;border-radius:30px}
+      .link-card{min-height:66px;padding:10px 34px 10px 11px}
+      .link-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.065);border-color:rgba(97,244,184,.24)}
+
+      .audio-shell{position:absolute;left:8vw;bottom:22px;z-index:25;width:min(650px,46vw);max-width:none;margin:0;padding:12px 13px 11px 16px}
+      .audio-shell:hover{border-color:rgba(97,244,184,.22)}
+      .side-signature{right:22px;font-size:9px}
+    }
+
+    @media (min-width:1450px){
+      .hero{padding-left:max(8vw,calc((100vw - 1500px)/2 + 70px))}
+      .links,.audio-shell{left:max(8vw,calc((100vw - 1500px)/2 + 70px))}
+      .portrait-stage{right:max(2vw,calc((100vw - 1500px)/2))}
+    }
+
+    /* Desktop bajo: conserva jerarquía y evita cortes */
+    @media (min-width:1050px) and (max-height:760px){
+      .brand{height:98px}.brand img{height:84px}
+      .hero{padding-top:3.5vh}
+      h1{font-size:clamp(66px,5.7vw,94px)}
+      .role{margin-top:10px}
+      .portrait-stage{top:78px;height:calc(100vh - 78px)}
+      .links{bottom:112px}
+      .link-card{min-height:58px}
+      .audio-shell{bottom:14px}
+    }
+
+    /* Tablet/mobile de poca altura: habilita scroll natural sin superposición */
+    @media (max-width:1049px) and (max-height:720px){
+      .page{min-height:790px;overflow:visible}
+      .portrait-stage{height:330px}
+      .links{margin-top:-14px}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+      .portrait{transform:none!important}
+    }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-4A8.4 8.4 0 1 1 20.5 11.6Z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M9.2 8.1c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4 0 .6l-.6.8c-.1.2-.1.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6 0l.9-1c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.5 0 .5-.2 1.6-1.1 2.2-.6.4-1.4.7-2.7.3-1.2-.4-2.8-1.1-4.4-2.7-1.2-1.2-2.1-2.7-2.3-3.8-.2-.9.1-1.6.4-2.1Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M6.7 3.7 9 3.2c.5-.1 1 .2 1.2.7l1 2.5c.2.5 0 1-.4 1.3L9.5 8.8a14 14 0 0 0 5.7 5.7l1.1-1.3c.3-.4.8-.5 1.3-.4l2.5 1c.5.2.8.7.7 1.2l-.5 2.3c-.2 1-1 1.7-2 1.7A15.3 15.3 0 0 1 5 5.7c0-1 .7-1.8 1.7-2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z" fill="none" stroke="currentColor" stroke-linejoin="round"/><path d="M7 12v4.2c2.9 2 7.1 2 10 0V12M21 9v6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 7v10M15 7v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor"/><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor"/><path d="M8 10v7M8 7.2v.1M12 17v-4.1c0-1.7 1-2.9 2.6-2.9 1.7 0 2.4 1.2 2.4 3V17M12 10v7" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol>
+    <symbol id="i-behance" viewBox="0 0 24 24"><path d="M4 6h6.2c2.7 0 4.2 1.3 4.2 3.3 0 1.4-.7 2.4-1.8 2.9 1.5.4 2.4 1.5 2.4 3.1 0 2.4-1.9 3.7-4.8 3.7H4V6Zm3 2.5v2.7h2.7c1.1 0 1.7-.5 1.7-1.4 0-.9-.6-1.3-1.7-1.3H7Zm0 5v3h3c1.3 0 2-.5 2-1.5 0-1-.7-1.5-2-1.5H7ZM16.5 8h4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.1 13.8h5c-.1-2.3-1.4-3.7-3.5-3.7-2.3 0-3.8 1.8-3.8 4.5 0 2.8 1.5 4.5 4 4.5 1.7 0 2.9-.8 3.4-2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <main class="page" id="page">
+    <div class="orb one" aria-hidden="true"></div>
+    <div class="orb two" aria-hidden="true"></div>
+
+    <header class="brand" aria-label="Marca Juan José Semaan">
+      <img src="assets/logo.png" alt="Firma de Juan José Semaan" draggable="false" />
+    </header>
+
+    <section class="hero" aria-label="Presentación y contacto principal">
+      <p class="eyebrow">Product · Experience · Service Design</p>
+      <div class="headline-row">
+        <div>
+          <h1>Juan José <span class="accent">Semaan</span></h1>
+          <p class="role"><b>Product Designer</b> · UX/UI · CX<br />Diseño experiencias digitales que conectan.</p>
+        </div>
+
+        <div class="quick-contact" aria-label="Contacto rápido">
+          <a class="contact-card whatsapp" href="https://wa.me/573152591115" target="_blank" rel="noopener noreferrer" aria-label="Escribirme por WhatsApp">
+            <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+            <span><strong>WhatsApp</strong><small>Escríbeme</small></span>
+          </a>
+          <a class="contact-card phone" href="tel:+573152591115" aria-label="Llamarme">
+            <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+            <span><strong>Llámame</strong><small>Contacto</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="portrait-stage" aria-label="Retrato de Juan José Semaan">
+      <img class="portrait" id="portrait" src="assets/perfil.png" alt="Juan José Semaan" draggable="false" />
+      <div class="portrait-fade" aria-hidden="true"></div>
+    </section>
+
+    <section class="links" aria-label="Portafolio, redes y documentos">
+      <nav class="link-grid">
+        <a class="link-card" href="https://www.behance.net/juanjosesemaan" target="_blank" rel="noopener noreferrer" aria-label="Behance">
+          <svg aria-hidden="true"><use href="#i-behance"></use></svg>
+          <span class="link-text"><strong>Behance</strong><small>Casos de diseño</small></span>
+        </a>
+        <a class="link-card" href="https://www.linkedin.com/in/juanjosesemaanmolina-productdesigner/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg aria-hidden="true"><use href="#i-linkedin"></use></svg>
+          <span class="link-text"><strong>LinkedIn</strong><small>Perfil profesional</small></span>
+        </a>
+        <a class="link-card" href="https://semaan111.wixsite.com/my-site" target="_blank" rel="noopener noreferrer" aria-label="Portafolio">
+          <svg aria-hidden="true"><use href="#i-globe"></use></svg>
+          <span class="link-text"><strong>Portafolio</strong><small>Proyectos y trabajo</small></span>
+        </a>
+        <a class="link-card" href="mailto:semaan111@gmail.com" aria-label="Correo electrónico">
+          <svg aria-hidden="true"><use href="#i-mail"></use></svg>
+          <span class="link-text"><strong>Correo</strong><small>Escríbeme directo</small></span>
+        </a>
+        <a class="link-card instagram" href="https://www.instagram.com/semaan.111" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg aria-hidden="true"><use href="#i-instagram"></use></svg>
+          <span class="link-text"><strong>Instagram</strong><small>@semaan.111</small></span>
+        </a>
+        <a class="link-card degree" href="assets/acta-grado.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir acta de grado">
+          <svg aria-hidden="true"><use href="#i-grad"></use></svg>
+          <span class="link-text"><strong>Acta de grado</strong><small>Especialización</small></span>
+        </a>
+      </nav>
+    </section>
+
+    <section class="audio-shell" aria-label="Presentación de audio">
+      <div class="audio-main">
+        <div class="audio-copy">
+          <p class="audio-kicker">Conóceme en 30 segundos</p>
+          <p class="audio-title">Escucha mi presentación</p>
+          <p class="audio-status" id="audioStatus">UX · UI · CX · Product · Service Design</p>
+        </div>
+        <button class="audio-btn" id="audioButton" type="button" aria-label="Reproducir presentación de audio">
+          <svg aria-hidden="true"><use id="audioIcon" href="#i-play"></use></svg>
+        </button>
+      </div>
+
+      <div class="audio-progress" aria-label="Progreso del audio">
+        <span class="time" id="currentTime">0:00</span>
+        <input class="progress" id="progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Avanzar o retroceder audio" />
+        <span class="time" id="duration">0:00</span>
+      </div>
+    </section>
+
+    <div class="side-signature" aria-hidden="true">JUAN JOSÉ SEMAAN · PRODUCT DESIGNER</div>
+  </main>
+
+  <audio id="profileAudio" preload="metadata">
+    <source src="assets/presentacion.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    (() => {
+      const audio = document.getElementById('profileAudio');
+      const button = document.getElementById('audioButton');
+      const icon = document.getElementById('audioIcon');
+      const status = document.getElementById('audioStatus');
+      const progress = document.getElementById('progress');
+      const currentTime = document.getElementById('currentTime');
+      const duration = document.getElementById('duration');
+      const page = document.getElementById('page');
+      const portrait = document.getElementById('portrait');
+
+      const formatTime = (seconds) => {
+        if (!Number.isFinite(seconds)) return '0:00';
+        const m = Math.floor(seconds / 60);
+        const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
+      };
+
+      function setState(playing){
+        button.classList.toggle('playing', playing);
+        icon.setAttribute('href', playing ? '#i-pause' : '#i-play');
+        button.setAttribute('aria-label', playing ? 'Pausar presentación de audio' : 'Reproducir presentación de audio');
+        status.textContent = playing ? 'Reproduciendo mi presentación…' : 'UX · UI · CX · Product · Service Design';
+      }
+
+      button.addEventListener('click', async () => {
+        try{
+          if(audio.paused){
+            await audio.play();
+            setState(true);
+          }else{
+            audio.pause();
+            setState(false);
+          }
+        }catch(err){
+          console.error('No fue posible reproducir el audio:', err);
+          setState(false);
+        }
+      });
+
+      audio.addEventListener('loadedmetadata', () => {
+        duration.textContent = formatTime(audio.duration);
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        const percent = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+        progress.value = percent;
+        progress.style.setProperty('--progress', `${percent}%`);
+        currentTime.textContent = formatTime(audio.currentTime);
+      });
+
+      progress.addEventListener('input', () => {
+        if(!audio.duration) return;
+        audio.currentTime = (Number(progress.value) / 100) * audio.duration;
+        progress.style.setProperty('--progress', `${progress.value}%`);
+      });
+
+      audio.addEventListener('ended', () => setState(false));
+      audio.addEventListener('pause', () => setState(false));
+      audio.addEventListener('play', () => setState(true));
+
+      // Micro-parallax solo en dispositivos con puntero fino.
+      if(window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        let raf = null;
+        page.addEventListener('pointermove', (e) => {
+          const r = page.getBoundingClientRect();
+          const x = (e.clientX-r.left)/r.width-.5;
+          const y = (e.clientY-r.top)/r.height-.5;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            portrait.style.setProperty('--px', `${x*10}px`);
+            portrait.style.setProperty('--py', `${y*6}px`);
+          });
+        }, {passive:true});
+        page.addEventListener('pointerleave', () => {
+          portrait.style.setProperty('--px','0px');
+          portrait.style.setProperty('--py','0px');
+        }, {passive:true});
+      }
+    })();
+  </script>
+</body>
+</html>
